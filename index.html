@@ -1,0 +1,833 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MathVision | Engineering Mathematics Toolkit</title>
+
+    <meta name="description" content="MathVision - An interactive Engineering Mathematics Toolkit for students.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Math.js -->
+    <script src="https://cdn.jsdelivr.net/npm/mathjs@14.0.1/lib/browser/math.js"></script>
+
+    <!-- Plotly.js -->
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+
+<body>
+
+<!-- ================= NAVIGATION ================= -->
+
+<header class="navbar">
+    <div class="nav-container">
+
+        <a href="#home" class="logo">
+            <span>Math</span>Vision<span class="gold-dot">.</span>
+        </a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#tools">Tools</a>
+            <a href="#graph-tool">Graph Plotter</a>
+            <a href="#equation-tool">Equation Solver</a>
+            <a href="#about">About</a>
+        </nav>
+
+    </div>
+</header>
+
+
+<!-- ================= HOME ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="section-tag">ENGINEERING MATHEMATICS TOOLKIT</span>
+
+        <h1>
+            Mathematics Made
+            <span>Simple & Visual.</span>
+        </h1>
+
+        <p>
+            Explore mathematical concepts, solve equations,
+            visualize graphs and understand complex calculations
+            through one interactive platform.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#tools" class="primary-btn">Explore Tools</a>
+            <a href="#about" class="secondary-btn">Learn More</a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= TOOLS OVERVIEW ================= -->
+
+<section class="tools-overview" id="tools">
+
+    <div class="section-heading">
+        <span class="section-tag">OUR FEATURES</span>
+        <h2>Explore MathVision Tools</h2>
+        <p>
+            Everything you need to explore Engineering Mathematics
+            in one place.
+        </p>
+    </div>
+
+    <div class="tool-cards">
+
+        <a href="#graph-tool" class="tool-card">
+            <div class="tool-icon">📈</div>
+            <h3>Graph Plotter Pro</h3>
+            <p>Plot mathematical functions and visualize their graphs.</p>
+        </a>
+
+        <a href="#equation-tool" class="tool-card">
+            <div class="tool-icon">🔢</div>
+            <h3>Equation Solver</h3>
+            <p>Solve linear, quadratic and polynomial equations.</p>
+        </a>
+
+        <a href="#calculus-tool" class="tool-card">
+            <div class="tool-icon">∫</div>
+            <h3>Calculus Lab</h3>
+            <p>Explore differentiation and integration.</p>
+        </a>
+
+        <a href="#numerical-tool" class="tool-card">
+            <div class="tool-icon">🧮</div>
+            <h3>Numerical Methods</h3>
+            <p>Find approximate roots using numerical techniques.</p>
+        </a>
+
+        <a href="#matrix-tool" class="tool-card">
+            <div class="tool-icon">▦</div>
+            <h3>Matrix Calculator</h3>
+            <p>Perform matrix operations and calculations.</p>
+        </a>
+
+        <a href="#analysis-tool" class="tool-card">
+            <div class="tool-icon">📊</div>
+            <h3>Function Analysis</h3>
+            <p>Explore mathematical function properties.</p>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MODULE 1: GRAPH PLOTTER ================= -->
+
+<section class="tool-section" id="graph-tool">
+
+    <div class="section-heading">
+        <span class="section-tag">MODULE 01</span>
+        <h2>Graph Plotter Pro</h2>
+        <p>
+            Plot multiple mathematical functions and explore
+            their graphical behaviour.
+        </p>
+    </div>
+
+    <div class="card">
+
+        <h3>Enter Your Equations</h3>
+
+        <div id="equation-list">
+
+            <div class="equation-row">
+                <input
+                    type="text"
+                    class="equation-input"
+                    placeholder="Example: x^2"
+                    value="x^2"
+                >
+            </div>
+
+        </div>
+
+        <button id="add-equation" class="secondary-btn">
+            + Add Equation
+        </button>
+
+        <div class="input-grid">
+
+            <div class="input-group">
+                <label for="x-min">X Minimum</label>
+                <input type="number" id="x-min" value="-10">
+            </div>
+
+            <div class="input-group">
+                <label for="x-max">X Maximum</label>
+                <input type="number" id="x-max" value="10">
+            </div>
+
+        </div>
+
+        <div class="action-buttons">
+
+            <button id="plot-btn" class="primary-btn">
+                Plot Graph
+            </button>
+
+            <button id="clear-btn" class="secondary-btn">
+                Clear Graph
+            </button>
+
+            <button id="reset-zoom" class="secondary-btn">
+                Reset Zoom
+            </button>
+
+            <button id="download-graph" class="secondary-btn">
+                Download PNG
+            </button>
+
+        </div>
+
+        <p id="graph-message"></p>
+
+        <div id="math-graph" style="width:100%; min-height:400px;"></div>
+
+        <div id="root-results"></div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MODULE 2: EQUATION SOLVER ================= -->
+
+<section class="tool-section" id="equation-tool">
+
+    <div class="section-heading">
+        <span class="section-tag">MODULE 02</span>
+        <h2>Equation Solver</h2>
+        <p>
+            Solve mathematical equations with step-by-step explanations.
+        </p>
+    </div>
+
+    <div class="card">
+
+        <div class="solver-tabs">
+
+            <button class="solver-tab active" data-type="linear">
+                Linear
+            </button>
+
+            <button class="solver-tab" data-type="quadratic">
+                Quadratic
+            </button>
+
+            <button class="solver-tab" data-type="polynomial">
+                Polynomial
+            </button>
+
+        </div>
+
+
+        <!-- Linear Equation -->
+
+        <div id="linear-fields" class="solver-fields">
+
+            <h3>Linear Equation</h3>
+
+            <p>Standard form: ax + b = 0</p>
+
+            <div class="input-group">
+                <label for="linear-a">Coefficient a</label>
+                <input type="number" id="linear-a" value="2" step="any">
+            </div>
+
+            <div class="input-group">
+                <label for="linear-b">Constant b</label>
+                <input type="number" id="linear-b" value="-6" step="any">
+            </div>
+
+        </div>
+
+
+        <!-- Quadratic Equation -->
+
+        <div id="quadratic-fields" class="solver-fields" style="display:none;">
+
+            <h3>Quadratic Equation</h3>
+
+            <p>Standard form: ax² + bx + c = 0</p>
+
+            <div class="input-group">
+                <label for="quad-a">Coefficient a</label>
+                <input type="number" id="quad-a" value="1" step="any">
+            </div>
+
+            <div class="input-group">
+                <label for="quad-b">Coefficient b</label>
+                <input type="number" id="quad-b" value="-5" step="any">
+            </div>
+
+            <div class="input-group">
+                <label for="quad-c">Constant c</label>
+                <input type="number" id="quad-c" value="6" step="any">
+            </div>
+
+        </div>
+
+
+        <!-- Polynomial Equation -->
+
+        <div id="polynomial-fields" class="solver-fields" style="display:none;">
+
+            <h3>Polynomial Equation</h3>
+
+            <p>Enter your polynomial equation in terms of x.</p>
+
+            <div class="input-group">
+                <label for="polynomial-equation">Equation</label>
+                <input
+                    type="text"
+                    id="polynomial-equation"
+                    placeholder="Example: x^3 - 6*x^2 + 11*x - 6"
+                    value="x^3 - 6*x^2 + 11*x - 6"
+                >
+            </div>
+
+        </div>
+
+
+        <div class="action-buttons">
+
+            <button id="solve-equation" class="primary-btn">
+                Solve Equation
+            </button>
+
+            <button id="reset-equation" class="secondary-btn">
+                Reset
+            </button>
+
+        </div>
+
+        <div id="solution-output"></div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MODULE 3: CALCULUS LAB ================= -->
+
+<section class="calculus-section" id="calculus-tool">
+
+    <div class="section-heading">
+        <span class="section-tag">MODULE 03</span>
+        <h2>Calculus Lab</h2>
+        <p>
+            Explore differentiation and integration with mathematical expressions.
+        </p>
+    </div>
+
+    <div class="card">
+
+        <div class="calculus-tabs">
+
+            <button class="calculus-tab solver-tab active"
+                    data-operation="differentiate">
+                Differentiation
+            </button>
+
+            <button class="calculus-tab solver-tab"
+                    data-operation="integrate">
+                Integration
+            </button>
+
+        </div>
+
+        <div id="calculus-formula">
+            <h3>Differentiation</h3>
+            <p>Calculate the derivative of your function.</p>
+        </div>
+
+        <div class="input-group">
+
+            <label for="calculus-expression">
+                Enter Function f(x)
+            </label>
+
+            <input
+                type="text"
+                id="calculus-expression"
+                placeholder="Example: x^3 + 2*x^2 - 5*x + 4"
+            >
+
+        </div>
+
+        <h3>Try Examples</h3>
+
+        <div class="calculus-examples">
+
+            <button class="calculus-example"
+                    data-expression="x^3 + 2*x^2 - 5*x + 4">
+                Polynomial Function
+            </button>
+
+            <button class="calculus-example"
+                    data-expression="sin(x) + cos(x)">
+                Trigonometric Function
+            </button>
+
+            <button class="calculus-example"
+                    data-expression="exp(x) + log(x)">
+                Exponential and Logarithmic Function
+            </button>
+
+        </div>
+
+        <div class="action-buttons">
+
+            <button id="calculate-calculus" class="primary-btn">
+                Calculate
+            </button>
+
+            <button id="reset-calculus" class="secondary-btn">
+                Reset
+            </button>
+
+        </div>
+
+        <div id="calculus-output"></div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MODULE 4: NUMERICAL METHODS ================= -->
+
+<section class="tool-section numerical-section" id="numerical-tool">
+
+    <div class="section-heading">
+
+        <span class="section-tag">MODULE 04</span>
+
+        <h2>Numerical Methods Lab</h2>
+
+        <p>
+            Find approximate roots of equations using powerful
+            numerical techniques.
+        </p>
+
+    </div>
+
+
+    <div class="solver-tabs numerical-tabs">
+
+        <button class="numerical-tab active" data-method="bisection">
+            Bisection Method
+        </button>
+
+        <button class="numerical-tab" data-method="newton">
+            Newton-Raphson
+        </button>
+
+        <button class="numerical-tab" data-method="secant">
+            Secant Method
+        </button>
+
+    </div>
+
+
+    <div class="numerical-card">
+
+        <h3 id="numerical-method-title">
+            Bisection Method
+        </h3>
+
+        <p id="numerical-method-description">
+            Enter a function and an interval [a, b]
+            where the function changes sign.
+        </p>
+
+
+        <div class="input-group">
+
+            <label for="numerical-function">
+                Function f(x)
+            </label>
+
+            <input
+                type="text"
+                id="numerical-function"
+                placeholder="Example: x^3 - x - 2"
+                value="x^3 - x - 2"
+            >
+
+        </div>
+
+
+        <div class="numerical-input-grid">
+
+            <div class="input-group" id="numerical-a-group">
+
+                <label for="numerical-a" id="numerical-a-label">
+                    Lower limit (a)
+                </label>
+
+                <input
+                    type="number"
+                    id="numerical-a"
+                    value="1"
+                    step="any"
+                >
+
+            </div>
+
+
+            <div class="input-group" id="numerical-b-group">
+
+                <label for="numerical-b" id="numerical-b-label">
+                    Upper limit (b)
+                </label>
+
+                <input
+                    type="number"
+                    id="numerical-b"
+                    value="2"
+                    step="any"
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="input-group">
+
+            <label for="numerical-iterations">
+                Maximum Iterations
+            </label>
+
+            <input
+                type="number"
+                id="numerical-iterations"
+                value="50"
+                min="1"
+                max="200"
+            >
+
+        </div>
+
+
+        <div class="numerical-actions">
+
+            <button id="calculate-numerical" class="primary-btn">
+                Calculate Root
+            </button>
+
+            <button id="reset-numerical" class="secondary-btn">
+                Reset
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div id="numerical-output" class="numerical-output" aria-live="polite">
+
+        <div class="empty-state">
+
+            <h3>Ready to Calculate</h3>
+
+            <p>
+                Your numerical solution and iteration table
+                will appear here.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MODULE 5: MATRIX CALCULATOR ================= -->
+
+
+<!-- ================= MODULE 5: MATRIX CALCULATOR ================= -->
+
+<section class="tool-section matrix-section" id="matrix-tool">
+
+    <div class="section-heading">
+        <span class="section-tag">MODULE 05</span>
+        <h2>Matrix Calculator</h2>
+        <p>
+            Perform matrix operations with instant calculations
+            and easy-to-understand results.
+        </p>
+    </div>
+
+    <div class="card matrix-card">
+
+        <div class="input-group">
+            <label for="matrix-operation">Select Operation</label>
+
+            <select id="matrix-operation">
+                <option value="add">Matrix Addition (A + B)</option>
+                <option value="subtract">Matrix Subtraction (A - B)</option>
+                <option value="multiply">Matrix Multiplication (A × B)</option>
+                <option value="determinant">Determinant of A</option>
+                <option value="transpose">Transpose of A</option>
+                <option value="inverse">Inverse of A</option>
+            </select>
+        </div>
+
+        <div class="matrix-size-grid">
+
+            <div class="input-group">
+                <label for="matrix-rows">Rows</label>
+                <select id="matrix-rows">
+                    <option value="2">2</option>
+                    <option value="3" selected>3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="matrix-cols">Columns</label>
+                <select id="matrix-cols">
+                    <option value="2">2</option>
+                    <option value="3" selected>3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="matrix-input-area">
+
+            <div class="matrix-input-box" id="matrix-a-box">
+                <h3>Matrix A</h3>
+                <div id="matrix-a-grid" class="matrix-grid"></div>
+            </div>
+
+            <div class="matrix-input-box" id="matrix-b-box">
+                <h3>Matrix B</h3>
+                <div id="matrix-b-grid" class="matrix-grid"></div>
+            </div>
+
+        </div>
+
+        <div class="matrix-actions">
+
+            <button id="calculate-matrix" class="primary-btn">
+                Calculate
+            </button>
+
+            <button id="random-matrix" class="secondary-btn">
+                Random Values
+            </button>
+
+            <button id="reset-matrix" class="secondary-btn">
+                Reset
+            </button>
+
+        </div>
+
+        <div id="matrix-output" class="matrix-output" aria-live="polite">
+            <div class="empty-state">
+                <h3>Ready to Calculate</h3>
+                <p>Your matrix result will appear here.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= MODULE 6: FUNCTION ANALYSIS ================= -->
+
+
+<section class="tool-section analysis-section" id="analysis-tool">
+    <div class="section-heading">
+        <span class="section-tag">MODULE 06</span>
+        <h2>Function Analysis</h2>
+        <p>Explore mathematical functions with graphs, intercepts, critical points and function values.</p>
+    </div>
+
+    <div class="card analysis-card">
+        <div class="input-group">
+            <label for="analysis-function">Enter Function f(x)</label>
+            <input
+                type="text"
+                id="analysis-function"
+                placeholder="Example: x^3 - 3*x^2 + 2"
+            >
+        </div>
+
+        <div class="analysis-range-grid">
+            <div class="input-group">
+                <label for="analysis-x-min">Minimum X</label>
+                <input type="number" id="analysis-x-min" value="-5">
+            </div>
+
+            <div class="input-group">
+                <label for="analysis-x-max">Maximum X</label>
+                <input type="number" id="analysis-x-max" value="5">
+            </div>
+        </div>
+
+        <div class="analysis-actions">
+            <button id="analyze-function" class="primary-btn">
+                Analyze Function
+            </button>
+            <button id="reset-analysis" class="secondary-btn">
+                Reset
+            </button>
+        </div>
+
+        <div class="analysis-examples">
+            <h3>Try Examples</h3>
+            <button class="analysis-example" data-expression="x^2 - 4">
+                x² − 4
+            </button>
+            <button class="analysis-example" data-expression="x^3 - 3*x^2 + 2">
+                x³ − 3x² + 2
+            </button>
+            <button class="analysis-example" data-expression="sin(x)">
+                sin(x)
+            </button>
+            <button class="analysis-example" data-expression="x^2 + 2*x + 1">
+                x² + 2x + 1
+            </button>
+        </div>
+
+        <div id="analysis-output" class="analysis-output" aria-live="polite">
+            <div class="empty-state">
+                <h3>Ready to Analyze</h3>
+                <p>Enter a function to explore its mathematical properties.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- CALCULATION HISTORY -->
+<section class="tool-section history-section" id="history">
+    <div class="section-heading">
+        <span class="section-tag">MATHVISION FEATURE</span>
+        <h2>Calculation History</h2>
+        <p>View, reuse and manage your previous mathematical calculations.</p>
+    </div>
+
+    <div class="card history-card">
+        <div class="history-toolbar">
+            <div class="input-group">
+                <label for="history-filter">Filter by Module</label>
+                <select id="history-filter">
+                    <option value="all">All Modules</option>
+                    <option value="Graph Plotter">Graph Plotter</option>
+                    <option value="Equation Solver">Equation Solver</option>
+                    <option value="Calculus Lab">Calculus Lab</option>
+                    <option value="Numerical Methods">Numerical Methods</option>
+                    <option value="Matrix Calculator">Matrix Calculator</option>
+                    <option value="Function Analysis">Function Analysis</option>
+                </select>
+            </div>
+
+            <button id="clear-history" class="secondary-btn">
+                Clear All History
+            </button>
+        </div>
+
+        <div id="history-count" class="history-count">
+            0 calculations saved
+        </div>
+
+        <div id="history-list" class="history-list">
+            <div class="empty-state">
+                <h3>No Calculation History</h3>
+                <p>Your calculations will appear here automatically.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section class="about-section" id="about">
+
+    <div class="section-heading">
+
+        <span class="section-tag">ABOUT THE PROJECT</span>
+
+        <h2>About MathVision</h2>
+
+        <p>
+            MathVision is an interactive Engineering Mathematics
+            toolkit designed to make mathematical learning
+            easier, faster and more visual.
+        </p>
+
+    </div>
+
+    <div class="about-content">
+
+        <div class="about-card">
+            <h3>Our Mission</h3>
+            <p>
+                To make Engineering Mathematics understandable
+                through interactive tools and step-by-step solutions.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h3>Technology Used</h3>
+            <p>
+                HTML, CSS, JavaScript, Math.js and Plotly.js.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <h2>MathVision<span class="gold-dot">.</span></h2>
+
+        <p>
+            Making Mathematics Simple, Visual and Interactive.
+        </p>
+
+        <p class="copyright">
+            © 2026 MathVision. All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
